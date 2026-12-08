@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUC-GAMES</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <button id="toggle-menu" class="btn-menu" type="button" title="Recolher ou expandir menu">
+            ☰
+        </button>
+
+        <div class="campo-busca">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="pesquisa-jogos"
+                placeholder="Pesquisar jogos..."
+            >
+        </div>
+
+        <div class="acoes-topbar">
+            <button id="btn-novo-jogo" class="btn-favoritos" type="button">
+                + Novo jogo
+            </button>
+
+            <button id="ver-favoritos" class="btn-favoritos" type="button">
+                ♥ Favoritos
+            </button>
+
+            <button id="btn-converter-moeda" class="btn-moeda" type="button" aria-pressed="false" title="Converter valores entre Real e Dólar">
+                R$
+            </button>
+        </div>
+    </header>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="imagensJOGOS/PUCGAMES.png" alt="Logo PUC Games" class="logo-img">
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#" data-classe="todos" class="ativo">Início</a></li>
+                    <li><a href="#" data-classe="rpg">RPG</a></li>
+                    <li><a href="#" data-classe="acao">Ação</a></li>
+                    <li><a href="#" data-classe="multiplayer">Multiplayer</a></li>
+                    <li><a href="#" data-classe="aventura">Aventura</a></li>
+                    <li><a href="#" data-classe="simulacao">Simulação</a></li>
+                    <li><a href="#" data-classe="clicker">Clicker</a></li>
+                    <li><a href="#" data-classe="indie">Indie</a></li>
+                    <li><a href="#" data-classe="virais">Virais</a></li>
+                    <li><a href="#" data-classe="terror">Terror</a></li>
+                    <li><a href="#" data-classe="sobrevivencia">Sobrevivência</a></li>
+                    <li><a href="#" data-classe="esportes">Esportes</a></li>
+                    <li><a href="#" data-classe="memes">MEMES</a></li>
+                    <li><a href="#" data-classe="jogos de azar">Jogos de azar</a></li>
+                    <li><a href="#" data-classe="direcao">Direção</a></li>
+                    <li><a href="#" data-classe="cartas">Cartas</a></li>
+                    <li><a href="#" data-classe="estrategia">Estratégia</a></li>
+                    <li><a href="#" data-classe="quebra-cabeca">Quebra-cabeça</a></li>
+                    <li><a href="#" data-classe="tabuleiro">Tabuleiro</a></li>
+                    <li><a href="#" data-classe="tigrinho">Tigrinho</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="conteudo-principal">
+            <div class="titulo-secao">
+                <h1>Explore nossos jogos</h1>
+                <p>Encontre seu próximo jogo favorito.</p>
+            </div>
+
+            <!-- Os cards são criados pelo js/app.js a partir da coleção "jogos" -->
+            <div id="lista-jogos" class="lista-jogos"></div>
+
+            <div id="catalogo-vazio" class="mensagem-vazia" style="display: none;">
+                <p>Ainda não há jogos cadastrados.</p>
+                <button id="btn-importar" class="btn-favoritos" type="button">Importar catálogo inicial</button>
+            </div>
+
+            <p id="mensagem-vazia" class="mensagem-vazia">
+                Carregando jogos...
+            </p>
+        </main>
+    </div>
+
+    <dialog id="modal-jogo" class="janela-jogo">
+        <div class="conteudo-janela">
+            <button id="fecharModal" class="btn-fechar" type="button">X</button>
+            <button id="favoritarModal" class="btn-favoritar" type="button">♡</button>
+
+            <div class="layout-modal">
+                <div class="modal-lado-imagem">
+                    <img id="modal-image" src="" alt="Capa do Jogo">
+                </div>
+
+                <div class="modal-lado-texto">
+                    <h2 id="modal-title">Título</h2>
+                    <p class="destaque"><strong>Nota:</strong> <span id="modal-rating"></span></p>
+                    <p class="destaque1"><strong>Preço:</strong> <span id="modal-preco"></span></p>
+                    <p id="modal-description"></p>
+                    <hr class="linha-divisoria">
+                    <p><em>Resenha:</em> <span id="modal-review"></span></p>
+                    <button id="btn-jogar" class="btn-jogar" type="button" style="display: none;">
+                        Jogar agora
+                    </button>
+                    <div class="acoes-jogo">
+                        <button id="btn-editar" class="btn-acao" type="button">Editar</button>
+                        <button id="btn-excluir" class="btn-acao btn-excluir" type="button">Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal-form" class="janela-jogo janela-form">
+        <form id="form-jogo" class="form-jogo">
+            <h2 id="titulo-form">Novo jogo</h2>
+
+            <label>Nome
+                <input name="nome" type="text" maxlength="80" required>
+            </label>
+            <label>Categorias (separadas por vírgula)
+                <input name="classes" type="text" maxlength="200" placeholder="rpg, aventura, indie" required>
+            </label>
+            <div class="linha-form">
+                <label>Nota (0 a 10)
+                    <input name="nota" type="number" min="0" max="10" step="0.1" required>
+                </label>
+                <label>Preço em R$ (0 = grátis)
+                    <input name="preco" type="number" min="0" max="9999" step="0.01" required>
+                </label>
+            </div>
+            <label>Imagem (link https ou arquivo em imagensJOGOS/, opcional)
+                <input name="imagem" type="text" maxlength="500" pattern="(https://|imagensJOGOS/).+" title="Comece com https:// ou imagensJOGOS/" placeholder="https://...">
+            </label>
+            <label>Descrição
+                <textarea name="descricao" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <label>Resenha
+                <textarea name="resenha" rows="3" maxlength="1000"></textarea>
+            </label>
+
+            <div class="acoes-jogo">
+                <button id="btn-salvar" class="btn-acao" type="submit">Salvar</button>
+                <button id="btn-cancelar" class="btn-acao" type="button">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

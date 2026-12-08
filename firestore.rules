@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Confere os campos, os tipos e os limites de um jogo
+    function jogoValido() {
+      let d = request.resource.data;
+      let campos = ['nome', 'classes', 'nota', 'preco', 'descricao', 'resenha', 'imagem', 'criadoEm'];
+      return d.keys().hasOnly(campos) && d.keys().hasAll(campos)
+        && d.nome is string && d.nome.size() > 0 && d.nome.size() <= 80
+        && d.classes is list && d.classes.size() > 0 && d.classes.size() <= 10
+        && d.nota is number && d.nota >= 0 && d.nota <= 10
+        && d.preco is number && d.preco >= 0 && d.preco <= 9999
+        && d.descricao is string && d.descricao.size() > 0 && d.descricao.size() <= 1000
+        && d.resenha is string && d.resenha.size() <= 1000
+        && d.imagem is string && d.imagem.size() <= 500
+        && d.imagem.matches('(https://|imagensJOGOS/).+');
+    }
+
+    match /jogos/{jogoId} {
+      allow read: if true;
+      allow create: if jogoValido() && request.resource.data.criadoEm == request.time;
+      // na edição, a data de criação não pode ser trocada
+      allow update: if jogoValido() && request.resource.data.criadoEm == resource.data.criadoEm;
+      allow delete: if true;
+    }
+
+    match /favoritos/{favoritoId} {
+      allow read: if true;
+      // o id é sempre visitante_jogo, e o jogo precisa existir
+      allow create: if request.resource.data.keys().hasOnly(['visitante', 'jogoId', 'criadoEm'])
+                    && request.resource.data.visitante is string
+                    && request.resource.data.visitante.size() == 36
+                    && request.resource.data.jogoId is string
+                    && favoritoId == request.resource.data.visitante + '_' + request.resource.data.jogoId
+                    && request.resource.data.criadoEm == request.time
+                    && exists(/databases/$(database)/documents/jogos/$(request.resource.data.jogoId));
+      allow delete: if true;
+    }
+  }
+}

@@ -1,1 +1,3 @@
-imagensJOGOS/cinza.bmp
+public/imagensJOGOS/cinza.bmp
+.firebase/
+*-debug.log
