@@ -249,3 +249,8 @@
     align-items: flex-end;
     gap: 14px;
 }
+
+.janela-jogo[open] {
+    max-height: 92vh;
+    overflow-y: auto;
+}
