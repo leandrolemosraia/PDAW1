@@ -365,3 +365,6 @@ body {
         font-size: 22px;
     }
 }
+body:not(.modo-adm) [data-adm] {
+    display: none !important;
+}

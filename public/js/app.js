@@ -16,6 +16,10 @@ let jogosCarregados = false;
 
 // O site não tem login: este código aleatório só diz de qual navegador é cada favorito.
 // Os favoritos em si ficam no Firestore.
+
+if (window.location.href.toLowerCase().includes("adm")) {
+    document.body.classList.add("modo-adm");
+}
 function obterIdVisitante() {
     let id = localStorage.getItem("visitanteId");
     if (!id) {

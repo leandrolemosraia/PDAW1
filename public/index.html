@@ -25,7 +25,7 @@
         </div>
 
         <div class="acoes-topbar">
-            <button id="btn-novo-jogo" class="btn-favoritos" type="button">
+            <button id="btn-novo-jogo" class="btn-favoritos" type="button" data-adm>
                 + Novo jogo
             </button>
 
@@ -81,7 +81,7 @@
 
             <div id="catalogo-vazio" class="mensagem-vazia" style="display: none;">
                 <p>Ainda não há jogos cadastrados.</p>
-                <button id="btn-importar" class="btn-favoritos" type="button">Importar catálogo inicial</button>
+                <button id="btn-importar" class="btn-favoritos" type="button" data-adm>Importar catálogo inicial</button>
             </div>
 
             <p id="mensagem-vazia" class="mensagem-vazia">
@@ -147,7 +147,7 @@
                 <textarea name="resenha" rows="3" maxlength="1000"></textarea>
             </label>
 
-            <div class="acoes-jogo">
+            <div class="acoes-jogo" data-adm>
                 <button id="btn-salvar" class="btn-acao" type="submit">Salvar</button>
                 <button id="btn-cancelar" class="btn-acao" type="button">Cancelar</button>
             </div>
@@ -157,4 +157,4 @@
     <script type="module" src="js/app.js"></script>
 </body>
 
-</html>
+</html>
